@@ -1,0 +1,126 @@
+﻿@model Project_Le_Thi_Phuong_Uyen.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+    
+    // --- LOGIC TÍNH TOÁN LẠI TỔNG TIỀN (FIX LỖI SAI SỐ) ---
+    // Chúng ta không dùng Model.TotalAmount (giá trị cũ trong DB)
+    // Mà tính tổng mới dựa trên danh sách sản phẩm thực tế đang hiển thị
+    decimal realTotal = 0;
+    if (Model.OrderDetails != null)
+    {
+        realTotal = Model.OrderDetails.Sum(item => item.Quantity * item.UnitPrice);
+    }
+}
+
+<div class="container mt-4">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+        <h2 class="text-dark">Order Details <small class="text-muted">#@Model.ID</small></h2>
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-outline-secondary btn-sm">Edit Order</a>
+            <a asp-action="Index" class="btn btn-outline-dark btn-sm">Back to List</a>
+        </div>
+    </div>
+
+    <!-- Info Section (Simple Grid) -->
+    <div class="row mb-4">
+        <!-- Customer Info -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header bg-light fw-bold">
+                    Customer Information
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted">Full Name:</dt>
+                        <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.Customer.FullName)</dd>
+
+                        @* Kiểm tra nếu có trường Email/Address thì hiện, không thì ẩn *@
+                        <dt class="col-sm-4 text-muted">Email:</dt>
+                        <dd class="col-sm-8">@(Model.Customer.Email ?? "N/A")</dd>
+
+                        <dt class="col-sm-4 text-muted">Address:</dt>
+                        <dd class="col-sm-8">@(Model.Customer.Address ?? "N/A")</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Info -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header bg-light fw-bold">
+                    Order Information
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted">Order Date:</dt>
+                        <dd class="col-sm-8">@Model.OrderDate.ToString("yyyy-MM-dd HH:mm")</dd>
+
+                        <dt class="col-sm-4 text-muted">Shipped Date:</dt>
+                        <dd class="col-sm-8">
+                            @(Model.ShippedDate.HasValue ? Model.ShippedDate.Value.ToString("yyyy-MM-dd") : "Processing")
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Items Section -->
+    <div class="d-flex justify-content-between align-items-end mb-2">
+        <h4 class="mb-0">Order Items</h4>
+        
+        <!-- Nút thêm sản phẩm: Giữ logic liên kết đúng -->
+        <a asp-controller="OrderDetails" 
+           asp-action="Create" 
+           asp-route-orderId="@Model.ID" 
+           class="btn btn-primary btn-sm">
+            + Add Product
+        </a>
+    </div>
+
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Product Name</th>
+                <th class="text-center" style="width: 100px;">Quantity</th>
+                <th class="text-end" style="width: 150px;">Unit Price</th>
+                <th class="text-end" style="width: 150px;">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.OrderDetails != null && Model.OrderDetails.Any())
+            {
+                foreach (var item in Model.OrderDetails)
+                {
+                    decimal lineTotal = item.Quantity * item.UnitPrice;
+                    <tr>
+                        <td>@item.Product?.Name</td>
+                        <td class="text-center">@item.Quantity</td>
+                        <td class="text-end">@item.UnitPrice.ToString("N0")</td>
+                        <td class="text-end">@lineTotal.ToString("N0")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-3">
+                        No items found in this order. Please add products.
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot class="bg-light">
+            <tr>
+                <td colspan="3" class="text-end fw-bold">Grand Total:</td>
+                <td class="text-end fw-bold text-primary fs-5">
+                    @* Hiển thị số tiền thực tế vừa tính toán *@
+                    @realTotal.ToString("N0")
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</div>

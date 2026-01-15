@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../GrpcCustomersService/GrpcCustomersService.csproj" Id="e7e2935b-c956-4ed4-a58e-748e1e0df803" />
+  <Project Path="../ReviewRating/ReviewRating.csproj" />
+  <Project Path="Project_Le Thi Phuong Uyen.csproj" />
+</Solution>

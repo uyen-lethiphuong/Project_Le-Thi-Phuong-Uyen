@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcCustomersService"; 
+ 
+package customer; 
+ 
+service CustomerService { 
+    rpc GetAll (Empty) returns (CustomerList) {} 
+    rpc Get (CustomerId) returns (Customer) {} 
+    rpc Insert (Customer) returns (Empty) {} 
+    rpc Update (Customer) returns (Customer) {} 
+    rpc Delete (CustomerId) returns (Empty) {} 
+} 
+message Empty {} 
+message Customer { 
+    int32 id = 1; 
+    string FullName = 2; 
+    string Address = 3; 
+    string BirthDate = 4; 
+    string Email = 5;
+    string PhoneNumber = 6;
+} 
+message CustomerList { 
+    repeated Customer item = 1; 
+} 
+message CustomerId { 
+int32 id = 1; 
+} 

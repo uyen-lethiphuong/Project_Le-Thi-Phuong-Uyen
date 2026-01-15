@@ -1,0 +1,59 @@
+﻿@model Project_Le_Thi_Phuong_Uyen.Models.SentimentViewModel
+
+@{
+    ViewData["Title"] = "Prediction";
+}
+<h2>Sentiment Prediction</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <!-- Form gửi dữ liệu về Action Index theo phương thức POST -->
+        <form asp-action="Index">
+
+            <!-- Ô nhập nội dung Review -->
+            <div class="form-group mb-3">
+                <label class="control-label fw-bold">Review Content:</label>
+                <input asp-for="Reviews" class="form-control" placeholder="Type your review here" />
+
+                <span asp-validation-for="Reviews" class="text-danger"></span>
+            <!-- Nút bấm -->
+            <div class="form-group mt-3">
+                    <input type="submit" value="Predict" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Chỉ hiển thị kết quả nếu biến PredictedSentiment có dữ liệu -->
+@if (Model.PredictedSentiment != null)
+{
+    // 1. Logic chọn màu sắc
+    string alertStyle = "alert-secondary"; // Mặc định màu xám
+
+    if (Model.PredictedSentiment == "Positive")
+    {
+        alertStyle = "alert-success"; // Màu Xanh lá
+    }
+    else if (Model.PredictedSentiment == "Negative")
+    {
+        alertStyle = "alert-danger";  // Màu Đỏ
+    }
+    else if (Model.PredictedSentiment == "Neutral")
+    {
+        alertStyle = "alert-warning"; // Màu Vàng
+    }
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            @* 2. Áp dụng class màu sắc vào khung hiển thị *@
+            <div class="alert @alertStyle text-center shadow-sm">
+                <h4>Prediction Result:</h4>
+                @* Chỉ hiện chữ kết quả *@
+                <h2 class="fw-bold">
+                    @Model.PredictedSentiment
+                </h2>
+            </div>
+        </div>
+    </div>
+}

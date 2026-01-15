@@ -1,0 +1,29 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "GrpcCustomersService"; // Giữ nguyên để chung namespace với service cũ
+
+package category;
+
+service CategoryService {
+  rpc GetAll (EmptyCategory) returns (CategoryList) {}
+  rpc Get (CategoryId) returns (Category) {}
+  rpc Insert (Category) returns (EmptyCategory) {}
+  rpc Update (Category) returns (Category) {}
+  rpc Delete (CategoryId) returns (EmptyCategory) {}
+}
+
+message EmptyCategory {}
+
+message Category {
+  int32 id = 1;
+  string name = 2;
+  repeated string productNames = 3; // Thêm dòng này để chứa danh sách tên sản phẩm
+}
+
+message CategoryList {
+  repeated Category item = 1;
+}
+
+message CategoryId {
+  int32 id = 1;
+}

@@ -1,0 +1,48 @@
+﻿@model GrpcCustomersService.Category
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Category Information</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            ID
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Id
+        </dd>
+        <dt class="col-sm-2">
+            Name
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Name
+        </dd>
+        <dt class="col-sm-2">
+            Products
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.ProductNames.Count > 0)
+            {
+                <ul>
+                    @foreach (var pName in Model.ProductNames)
+                    {
+                        <li>@pName</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <span class="text-muted">No products in this category.</span>
+            }
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
